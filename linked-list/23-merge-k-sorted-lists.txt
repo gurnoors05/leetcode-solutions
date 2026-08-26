@@ -1,0 +1,56 @@
+// Problem: Merge k Sorted Lists
+// Difficulty: hard
+// URL: https://leetcode.com/problems/merge-k-sorted-lists/
+
+/**
+ * Definition for singly-linked list.
+ * struct ListNode {
+ *     int val;
+ *     ListNode *next;
+ *     ListNode() : val(0), next(nullptr) {}
+ *     ListNode(int x) : val(x), next(nullptr) {}
+ *     ListNode(int x, ListNode *next) : val(x), next(next) {}
+ * };
+ */
+class Solution {
+public:
+    ListNode* merge(ListNode* l1,ListNode* l2){
+        ListNode* dummy=new ListNode(0);
+        ListNode* temp=dummy;
+        while(l1 && l2){
+            if(l1->val<=l2->val){
+                dummy->next=l1;
+                l1=l1->next;
+            }
+            else if(l2->val<l1->val){
+                dummy->next=l2;
+                l2=l2->next;
+            }
+            dummy=dummy->next;
+        }
+        if(l1){
+            dummy->next=l1;
+        }
+        if(l2){
+            dummy->next=l2;
+        }
+        return temp->next;
+
+    }
+    ListNode* divideAndMerge(vector<ListNode*>& lists,int l,int r){
+        if(l==r){
+            return lists[l];
+        }
+        if(l>r){
+            return NULL;
+        }
+        int mid=l+(r-l)/2;
+        ListNode* leftPart=divideAndMerge(lists,l,mid);
+        ListNode* rightPart=divideAndMerge(lists,mid+1,r);
+        return merge(leftPart,rightPart);
+
+    }
+    ListNode* mergeKLists(vector<ListNode*>& lists) {
+        return divideAndMerge(lists,0,lists.size()-1);
+    }
+};
